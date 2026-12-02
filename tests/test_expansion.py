@@ -10,8 +10,8 @@ class ExpansionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             dp.generate(root)
-            self.assertEqual(dp.validate(root), dict.fromkeys(dp.MODES, 70))
-            for mode in dp.MODES:
+            self.assertEqual({mode:n for mode,n in dp.validate(root).items() if mode!="fusion"}, dict.fromkeys(dp.SINGLE_MODES, 70))
+            for mode in dp.SINGLE_MODES:
                 for split, count in {"train":42,"validation":14,"test":14}.items():
                     path = root / "data" / mode / f"{split}.jsonl"
                     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]

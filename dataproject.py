@@ -16,8 +16,10 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 import wave
 import zlib
 from recipes import add_v2
+from fusion import add_fusion
 
-MODES = ("text", "code", "image", "audio", "table", "motion", "mesh")
+SINGLE_MODES = ("text", "code", "image", "audio", "table", "motion", "mesh")
+MODES = SINGLE_MODES + ("fusion",)
 SPLITS = ("train", "validation", "test")
 USER_AGENT = "SupermixDataProject/0.1 (+https://github.com/kai9987kai/supermix-dataproject)"
 WIKI = "https://www.wikidata.org"
@@ -101,6 +103,7 @@ def generate(root):
             obj = f"o prism\nv 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 {n}\nv 1 0 {n}\nv 0 1 {n}\nf 3 2 1\nf 4 5 6\nf 1 2 5 4\nf 2 3 6 5\nf 3 1 4 6\n"
             add("mesh","geometry_qa",{"format":"obj","question":"What is the Z span?"},{"z_span":n,"vertices":6,"faces":5},asset(root,"mesh",key,"obj",obj.encode()))
     add_v2(root, collections, asset, png, wav)
+    add_fusion(root, collections, asset, png, wav)
     for (mode,split), rows in collections.items():
         jsonl(root / "data" / mode / f"{split}.jsonl", rows)
 
@@ -199,8 +202,20 @@ def validate(root):
                 seen.add(row["id"])
                 if groups.setdefault(row["group"],split) != split:
                     raise ValueError(f"Group leakage: {row['group']}")
-                if "asset" in row:
-                    a = row["asset"]
+                if mode == "fusion":
+                    refs = row.get("assets")
+                    roles = {"image":".png","audio":".wav","mesh":".obj"}
+                    if not isinstance(refs,list) or not 1 <= len(refs) <= 2 or "asset" in row:
+                        raise ValueError(f"Invalid fusion assets: {row['id']}")
+                    used = set()
+                    for a in refs:
+                        role = a.get("role")
+                        if role not in roles or role in used or PurePosixPath(a["path"]).suffix != roles[role]:
+                            raise ValueError(f"Invalid fusion asset role: {row['id']}")
+                        used.add(role)
+                else:
+                    refs = [row["asset"]] if "asset" in row else []
+                for a in refs:
                     rel = PurePosixPath(a["path"])
                     fp = root.joinpath(*rel.parts)
                     if rel.is_absolute() or ".." in rel.parts or not fp.resolve().is_relative_to((root/"assets").resolve()):
@@ -210,7 +225,7 @@ def validate(root):
                         raise ValueError(f"Invalid asset checksum: {rel}")
                     if asset_splits.setdefault(a["sha256"],split) != split:
                         raise ValueError(f"Asset split leakage: {rel}")
-                input_key = (mode,json.dumps(row["input"], sort_keys=True),row.get("asset",{}).get("sha256"))
+                input_key = (mode,json.dumps(row["input"], sort_keys=True),tuple(sorted((a.get("role",""),a["sha256"]) for a in refs)))
                 if input_splits.setdefault(input_key,split) != split:
                     raise ValueError(f"Input split leakage: {row['id']}")
                 counts[mode] += 1

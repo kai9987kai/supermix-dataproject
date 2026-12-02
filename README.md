@@ -12,6 +12,16 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 | Motion | Predict the next coordinate in a trajectory | JSONL |
 | Mesh | Answer a geometry question | OBJ + JSONL |
 
+| Fusion | Combine image plus audio, image or audio plus a table, and mesh plus motion | JSONL + linked assets |
+
+## What changed in v3
+
+Adds **600 cross-modal examples** from 120 original scenes (360 train, 120 validation, 120 test). With the 490 single-mode examples, the usable total is **1,090** (654 train / 218 validation / 218 test). The 20 web-staged rows are unchanged and excluded. For example, a row may ask the model to compare an image and a tone sequence to a manifest, or combine an OBJ mesh's dimensions with a sampled trajectory.
+
+Start with `data/fusion/train.jsonl`. Each row's `assets` list identifies the image, audio or mesh by its `role`, path and SHA-256 digest. Structured inputs such as the manifest, table or trajectory are in `input`. Load assets relative to the repository root, and use `target` only as supervision. Keep scene groups intact. Single-mode loaders can ignore `data/fusion`; their files are unchanged.
+
+Agreement labels are balanced in each split. The split checks prevent exact group, input and asset reuse; they do not prove the synthetic scenes represent real-world generalisation.
+
 ## What changed in v2
 
 Tasks now include unit conversion, structured outputs, Python filtering and mapping, colour and shape recognition, audio pulse parity and thresholds, table lookups, accelerating trajectories, and estimating bounds, area and volume from a mesh. The generated assets are 70 PNGs, 70 WAVs, and 70 OBJs. Shapes, tones, and box geometry are deliberately simple; the fixtures are not a benchmark for natural images, speech, or human motion.
@@ -27,7 +37,7 @@ python dataproject.py validate
 python -m unittest discover -s tests
 ```
 
-`generate` rebuilds the original fixtures; do not manually edit generated files. Each mode has 42 train, 14 validation and 14 test records, for 490 examples total (294 train / 98 validation / 98 test). The original 70 IDs and split assignments are retained; some fixtures were regenerated to remove duplicate inputs across splits. A scenario stays in one split across every modality. Validation also rejects identical inputs and byte-identical assets in different splits; it does not measure semantic similarity. Paths in records are relative to the repo root.
+`generate` rebuilds the original fixtures; do not manually edit generated files. Each of the seven single-mode collections has 42 train, 14 validation and 14 test records, for 490 examples total (294 train / 98 validation / 98 test). The original 70 IDs and split assignments are retained; some fixtures were regenerated to remove duplicate inputs across splits. A scenario stays in one split across every modality. Validation also rejects identical inputs and byte-identical assets in different splits; it does not measure semantic similarity. Paths in records are relative to the repo root.
 
 ## Web import
 
