@@ -12,6 +12,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 | Motion | Predict the next coordinate in a trajectory | JSONL |
 | Mesh | Answer a geometry question | OBJ + JSONL |
 
+## What changed in v2
+
+Tasks now include unit conversion, structured outputs, Python filtering and mapping, colour and shape recognition, audio pulse parity and thresholds, table lookups, accelerating trajectories, and estimating bounds, area and volume from a mesh. The generated assets are 70 PNGs, 70 WAVs, and 70 OBJs. Shapes, tones, and box geometry are deliberately simple; the fixtures are not a benchmark for natural images, speech, or human motion.
+
 ## Run it
 
 Requires Python 3.10+; no dependencies. On Windows use `py -3` in place of `python` if needed.
@@ -23,11 +27,11 @@ python dataproject.py validate
 python -m unittest discover -s tests
 ```
 
-`generate` rebuilds the original fixtures; do not manually edit generated files. Each mode has six train, two validation and two test records. A scenario stays in one split across every modality. Paths in records are relative to the repo root.
+`generate` rebuilds the original fixtures; do not manually edit generated files. Each mode has 42 train, 14 validation and 14 test records, for 490 examples total (294 train / 98 validation / 98 test). The original 70 IDs and split assignments are retained; some fixtures were regenerated to remove duplicate inputs across splits. A scenario stays in one split across every modality. Validation also rejects identical inputs and byte-identical assets in different splits; it does not measure semantic similarity. Paths in records are relative to the repo root.
 
 ## Web import
 
-`scrape` makes bounded requests to Wikidata's public EntityData endpoint and extracts only English labels and descriptions. The default items are Solar System examples; pass one to twenty IDs to change the selection (e.g. `python dataproject.py scrape Q405 Q111`). The importer identifies itself, reads robots.txt, spaces requests, limits response size, and rejects redirects and arbitrary URLs. It does not crawl links or collect accounts, web pages with personal data, or copied images/audio. Use non-person items only.
+`scrape` makes bounded requests to Wikidata's public EntityData endpoint and extracts only English labels and descriptions. The default batch covers astronomy and geography; pass one to twenty IDs to change the selection (e.g. `python dataproject.py scrape Q405 Q111`). The importer identifies itself, reads robots.txt, spaces requests, limits response size, and rejects redirects and arbitrary URLs. It does not crawl links or collect accounts, web pages with personal data, or copied images/audio. Use non-person items only.
 
 The scraper replaces `data/web-staging/wikidata.jsonl` in one write. Every row records the source URL, item revision, retrieval time, raw response digest, and [Wikidata's CC0 licensing policy](https://www.wikidata.org/wiki/Wikidata:Licensing). Staging is intentionally excluded from training. Review labels, rights, quality, and duplicates before promoting rows into a split. Do not assume new sources carry the same reuse terms.
 

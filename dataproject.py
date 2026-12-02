@@ -15,13 +15,15 @@ from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 import wave
 import zlib
+from recipes import add_v2
 
 MODES = ("text", "code", "image", "audio", "table", "motion", "mesh")
 SPLITS = ("train", "validation", "test")
 USER_AGENT = "SupermixDataProject/0.1 (+https://github.com/kai9987kai/supermix-dataproject)"
 WIKI = "https://www.wikidata.org"
 LICENSE = WIKI + "/wiki/Wikidata:Licensing"
-QIDS = ("Q405", "Q111", "Q319", "Q193", "Q313")
+QIDS = ("Q405", "Q111", "Q319", "Q193", "Q313", "Q525", "Q308", "Q2", "Q340", "Q324",
+        "Q339", "Q544", "Q634", "Q15", "Q48", "Q51", "Q46", "Q49", "Q18", "Q3960")
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -77,9 +79,9 @@ def generate(root):
         ("lime", "diamond", (172,212,71), 510, 6, "test"),
     ]
     collections = {(m,s):[] for m in MODES for s in SPLITS}
-    for name, shape, rgb, hz, count, split in scenes:
+    for scene_idx, (name, shape, rgb, hz, _old_count, split) in enumerate(scenes):
         for variant in range(2):
-            n = count + variant
+            n = 2 + 2*scene_idx + variant
             group = f"scene-{name}"
             key = f"{name}-{variant}"
             def add(mode, task, x, y, a=None):
@@ -98,6 +100,7 @@ def generate(root):
             add("motion","next_position",{"axes":["frame","x"],"observations":positions[:4]},{"next":positions[4]})
             obj = f"o prism\nv 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 {n}\nv 1 0 {n}\nv 0 1 {n}\nf 3 2 1\nf 4 5 6\nf 1 2 5 4\nf 2 3 6 5\nf 3 1 4 6\n"
             add("mesh","geometry_qa",{"format":"obj","question":"What is the Z span?"},{"z_span":n,"vertices":6,"faces":5},asset(root,"mesh",key,"obj",obj.encode()))
+    add_v2(root, collections, asset, png, wav)
     for (mode,split), rows in collections.items():
         jsonl(root / "data" / mode / f"{split}.jsonl", rows)
 
@@ -183,7 +186,7 @@ def import_wikidata(root, ids):
     return rows
 
 def validate(root):
-    seen, groups, counts = set(), {}, Counter()
+    seen, groups, input_splits, asset_splits, counts = set(), {}, {}, {}, Counter()
     for mode in MODES:
         for split in SPLITS:
             p = root / "data" / mode / f"{split}.jsonl"
@@ -205,6 +208,11 @@ def validate(root):
                     body = fp.read_bytes()
                     if len(body) != a["bytes"] or digest(body) != a["sha256"]:
                         raise ValueError(f"Invalid asset checksum: {rel}")
+                    if asset_splits.setdefault(a["sha256"],split) != split:
+                        raise ValueError(f"Asset split leakage: {rel}")
+                input_key = (mode,json.dumps(row["input"], sort_keys=True),row.get("asset",{}).get("sha256"))
+                if input_splits.setdefault(input_key,split) != split:
+                    raise ValueError(f"Input split leakage: {row['id']}")
                 counts[mode] += 1
     p = root/"data/web-staging/wikidata.jsonl"
     if p.exists():
