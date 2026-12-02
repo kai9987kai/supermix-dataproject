@@ -1,0 +1,38 @@
+# SUPERMIX Dataproject
+
+A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters, and pipeline experiments. The included fixtures test whether a loader works. They are too small and too regular to train a capable model or support performance claims.
+
+| Mode | Example task | Storage |
+| --- | --- | --- |
+| Text | Follow a short arithmetic instruction | JSONL |
+| Code | Generate a small Python function with an example | JSONL, never executed by the loader |
+| Image | Caption a coloured shape | PNG + JSONL |
+| Audio | Count distinct tone pulses | WAV + JSONL |
+| Table | Aggregate a tiny table | JSONL |
+| Motion | Predict the next coordinate in a trajectory | JSONL |
+| Mesh | Answer a geometry question | OBJ + JSONL |
+
+## Run it
+
+Requires Python 3.10+; no dependencies. On Windows use `py -3` in place of `python` if needed.
+
+```sh
+python dataproject.py generate
+python dataproject.py scrape
+python dataproject.py validate
+python -m unittest discover -s tests
+```
+
+`generate` rebuilds the original fixtures; do not manually edit generated files. Each mode has six train, two validation and two test records. A scenario stays in one split across every modality. Paths in records are relative to the repo root.
+
+## Web import
+
+`scrape` makes bounded requests to Wikidata's public EntityData endpoint and extracts only English labels and descriptions. The default items are Solar System examples; pass one to twenty IDs to change the selection (e.g. `python dataproject.py scrape Q405 Q111`). The importer identifies itself, reads robots.txt, spaces requests, limits response size, and rejects redirects and arbitrary URLs. It does not crawl links or collect accounts, web pages with personal data, or copied images/audio. Use non-person items only.
+
+The scraper replaces `data/web-staging/wikidata.jsonl` in one write. Every row records the source URL, item revision, retrieval time, raw response digest, and [Wikidata's CC0 licensing policy](https://www.wikidata.org/wiki/Wikidata:Licensing). Staging is intentionally excluded from training. Review labels, rights, quality, and duplicates before promoting rows into a split. Do not assume new sources carry the same reuse terms.
+
+## Record contract
+
+Each JSONL row has `schema`, `id`, `group`, `split`, `mode`, `task`, `input`, `target`, and `source`. File-based modalities also have an `asset` object containing `path`, `bytes`, and `sha256`. Stage data separately and keep test records out of training exports. Keep large media out of Git; add a checksum-backed asset manifest and use dedicated dataset storage when the collection grows.
+
+Original generated fixtures are marked CC0-1.0. Imported rows retain their recorded source terms. Do not include private or unlicensed material.
