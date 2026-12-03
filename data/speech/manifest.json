@@ -1,0 +1,73 @@
+{
+  "archive": "https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/zip/26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "archive_sha256": "beaca4fb849cad13103b2cffba913b3d7fdb5f15222da4ddd07187b3c38a757a",
+  "dataset": "Free Spoken Digit Dataset",
+  "feature_format": "peak-normalised-hann-fft-linear-16band-log6bit-v1",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "revision": "26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "schema": 1,
+  "shards": {
+    "test": {
+      "labels": {
+        "0": 50,
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50,
+        "6": 50,
+        "7": 50,
+        "8": 50,
+        "9": 50
+      },
+      "rows": 500,
+      "sha256": "8081f8716bd5ac93e6d5cbf3918554e94a2418044948d36740d57652c1d130c7",
+      "speakers": [
+        "theo"
+      ]
+    },
+    "train": {
+      "labels": {
+        "0": 200,
+        "1": 200,
+        "2": 200,
+        "3": 200,
+        "4": 200,
+        "5": 200,
+        "6": 200,
+        "7": 200,
+        "8": 200,
+        "9": 200
+      },
+      "rows": 2000,
+      "sha256": "849c783e0610581214557ceb4f8bce52dcd822dfc1ec03863712b96d41692d1d",
+      "speakers": [
+        "george",
+        "jackson",
+        "lucas",
+        "yweweler"
+      ]
+    },
+    "validation": {
+      "labels": {
+        "0": 50,
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50,
+        "6": 50,
+        "7": 50,
+        "8": 50,
+        "9": 50
+      },
+      "rows": 500,
+      "sha256": "031e7a0b911aa474c35ab2d9089a0fe0354a6c1a43ba50144ba3bf958fd63f9f",
+      "speakers": [
+        "nicolas"
+      ]
+    }
+  },
+  "source": "https://github.com/Jakobovski/free-spoken-digit-dataset"
+}

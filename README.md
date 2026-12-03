@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v8
+
+[Spoken-digit audio features](data/speech) add **3,000 real recordings represented as compact feature grids**, with separate speakers in train, validation and test. The repo now has **74,362 examples** across its split collections, excluding web staging. Source attribution, checksums and a train-only recognition baseline are included.
+
 ## What changed in v7
 
 [WordNet vocabulary snapshots](data/lexical) add **22,170** real-relation questions: 12,000 synonym and 10,170 broader-category choices. The dataset bank now has **71,362** records across its split collections, excluding web staging. The lexical splits keep normalised lemmas disjoint, including distractors. Verify the snapshots with `python lexical.py verify`.

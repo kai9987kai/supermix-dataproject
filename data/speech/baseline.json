@@ -1,0 +1,14 @@
+{
+  "fit_split": "train",
+  "method": "nearest_centroid_euclidean",
+  "test": {
+    "accuracy": 0.762,
+    "correct": 381,
+    "rows": 500
+  },
+  "validation": {
+    "accuracy": 0.48,
+    "correct": 240,
+    "rows": 500
+  }
+}
