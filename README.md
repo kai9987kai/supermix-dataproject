@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v20
+
+[Ledger reconciliation](data/ledger_reconciliation) adds **8,000 synthetic table-and-text examples** for reconstructing game-point balances after voids and restorations. Half the test set has longer ledgers and revision histories. The release contains **180,202 rows across 25 public configurations**.
+
 ## What changed in v19
 
 [Quadrat fusion](data/quadrat_fusion) adds **6,400 synthetic visual ecology rows**, bringing the total to **172,202 rows across 24 public configurations**. Every group crosses two categorical plant maps with two field notes and controls for image-only or note-only predictions.

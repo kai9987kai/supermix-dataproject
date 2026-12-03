@@ -1,0 +1,17 @@
+{
+  "train": {
+    "ledger": 0.5,
+    "query": 0.5,
+    "ledger_and_threshold": 0.5
+  },
+  "validation": {
+    "ledger": 0.5,
+    "query": 0.5,
+    "ledger_and_threshold": 0.5
+  },
+  "test": {
+    "ledger": 0.5,
+    "query": 0.5,
+    "ledger_and_threshold": 0.5
+  }
+}
