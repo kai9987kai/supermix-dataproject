@@ -1,0 +1,40 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "schema": 1,
+  "shards": {
+    "test": {
+      "groups": 50,
+      "matches": 500,
+      "mismatches": 500,
+      "rows": 1000,
+      "sha256": "9deaf9381a5e2df6f998d3d8b49a4e708dbf0d8269ec8e23e42bea3922eac8fa",
+      "source_sha256": {
+        "audio": "8081f8716bd5ac93e6d5cbf3918554e94a2418044948d36740d57652c1d130c7",
+        "image": "d2b1750ba844481fa428d397ed451df040c8b17de7365d5540d54094bf445a53"
+      }
+    },
+    "train": {
+      "groups": 200,
+      "matches": 2000,
+      "mismatches": 2000,
+      "rows": 4000,
+      "sha256": "f74252e84bd5fc23058642bdb1934be4eae362cbf05bd2f01b51b3437320e882",
+      "source_sha256": {
+        "audio": "849c783e0610581214557ceb4f8bce52dcd822dfc1ec03863712b96d41692d1d",
+        "image": "02e7721866af94d42dd28eacc18f2e3163c64acdc99433869c411dbadf8d0c2d"
+      }
+    },
+    "validation": {
+      "groups": 50,
+      "matches": 500,
+      "mismatches": 500,
+      "rows": 1000,
+      "sha256": "c0adc8e6ea2ab023f726d8ade0b6331dea61423ac275df063ef87ed71e768167",
+      "source_sha256": {
+        "audio": "031e7a0b911aa474c35ab2d9089a0fe0354a6c1a43ba50144ba3bf958fd63f9f",
+        "image": "24cc3b6f12160aff8096a08372cda27985c94d7b02ee1c882f97d51a11933650"
+      }
+    }
+  }
+}

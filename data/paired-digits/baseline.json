@@ -1,0 +1,24 @@
+{
+  "method": "independent_train_centroids_then_compare",
+  "results": {
+    "test": {
+      "both_correct_per_audio_pair": 0.692,
+      "row_accuracy": {
+        "audio_only_control": 0.5,
+        "both": 0.834,
+        "image_only_control": 0.5
+      },
+      "rows": 1000
+    },
+    "validation": {
+      "both_correct_per_audio_pair": 0.432,
+      "row_accuracy": {
+        "audio_only_control": 0.5,
+        "both": 0.687,
+        "image_only_control": 0.5
+      },
+      "rows": 1000
+    }
+  },
+  "training_split": "train"
+}

@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v9
+
+[Paired real digits](data/paired-digits) add **6,000** audio-and-handwriting agreement tasks, derived from the existing FSDD and UCI snapshots. Every audio and image input is balanced across match and mismatch labels. The repo now contains **80,362 examples**, including these derived pairs and excluding web staging. The original splits are unchanged.
+
 ## What changed in v8
 
 [Spoken-digit audio features](data/speech) add **3,000 real recordings represented as compact feature grids**, with separate speakers in train, validation and test. The repo now has **74,362 examples** across its split collections, excluding web staging. Source attribution, checksums and a train-only recognition baseline are included.
