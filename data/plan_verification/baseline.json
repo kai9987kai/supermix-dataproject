@@ -1,0 +1,32 @@
+{
+  "train": {
+    "length_only_binary_ceiling": 0.5,
+    "binary_length_only_pair_ceiling": 0.0,
+    "verdict_counts": {
+      "wrong_state": 533,
+      "over_budget": 533,
+      "station_unavailable": 534,
+      "ok": 1600
+    }
+  },
+  "validation": {
+    "length_only_binary_ceiling": 0.5,
+    "binary_length_only_pair_ceiling": 0.0,
+    "verdict_counts": {
+      "ok": 400,
+      "station_unavailable": 134,
+      "over_budget": 133,
+      "wrong_state": 133
+    }
+  },
+  "test": {
+    "length_only_binary_ceiling": 0.5,
+    "binary_length_only_pair_ceiling": 0.0,
+    "verdict_counts": {
+      "station_unavailable": 134,
+      "ok": 400,
+      "wrong_state": 133,
+      "over_budget": 133
+    }
+  }
+}

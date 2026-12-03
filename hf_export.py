@@ -18,6 +18,7 @@ CONFIGS={
     "grid_planning":("data/grid-planning/{split}.jsonl.gz",),
     "keydoor":("data/keydoor/{split}.jsonl.gz",),
     "memory_fork":("data/memory-fork/{split}.jsonl.gz",),
+    "plan_verification":("data/plan_verification/{split}.jsonl.gz",),
     "workflow_imitation":("data/workflow_imitation/{split}.jsonl.gz",),
     "workflow_recovery":("data/workflow_recovery/{split}.jsonl.gz",),
     "plan_preference":("data/plan_preference/{split}.jsonl.gz",),
@@ -34,12 +35,12 @@ CONFIGS={
     "phone_motion":("data/motion-har/{split}.jsonl.gz",),
 }
 LICENSES={
-    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery"),"CC0-1.0"),
+    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery","plan_verification"),"CC0-1.0"),
     **dict.fromkeys(("lexical","lexical_hard"),"LicenseRef-Princeton-WordNet-3.0"),
     **dict.fromkeys(("appliance_energy","bike_demand","handwritten_digits","wine_quality","phone_motion"),"CC-BY-4.0"),
     **dict.fromkeys(("spoken_digits","paired_digits"),"CC-BY-SA-4.0"),
 }
-NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/lexical","data/lexical-hard",
+NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/plan_verification","data/lexical","data/lexical-hard",
        "data/timeseries","data/real","data/speech","data/paired-digits","data/motion-har")
 NOTE_NAMES={"README.md","LICENSE-WORDNET.txt","manifest.json","baseline.json"}
 FIELDS=("id","group","split","mode","task","license","input_json","target_json","source_json",
@@ -140,6 +141,8 @@ Objects are JSON strings so all Parquet shards have a stable schema. Use only `i
 For preference training and supervised lookup or execution, see the [training examples](source-notes/training-modes/README.md).
 
 For offline demonstrations, outage recovery, and scoring, see the [workflow notes](source-notes/workflow-notes/README.md).
+
+The [plan-verification notes](source-notes/plan_verification/README.md) cover paired verdicts, first-error labels, and budget constraints.
 
 ## Attribution and licences
 

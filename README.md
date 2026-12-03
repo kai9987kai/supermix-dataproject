@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v17
+
+[Plan verification](data/plan_verification) adds **4,800 paired audit examples** over existing workflow scenarios. The new task checks proposed actions against station availability, execution order, and budget, and labels the first failure. The dataset now contains **156,202 rows across 21 public configurations**.
+
 ## What changed in v16
 
 [Workflow imitation and recovery](data/workflow-notes) add **7,200 rows**: 2,400 verified action traces and 4,800 paired decisions after a simulated station outage. Both recovery examples start from the same partially completed workflow, but one outage invalidates the old plan and the other does not. Total: **151,402 rows across 20 public configurations**.
