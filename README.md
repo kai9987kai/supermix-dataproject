@@ -14,6 +14,16 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Fusion | Combine image plus audio, image or audio plus a table, and mesh plus motion | JSONL + linked assets |
 
+| Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
+
+## What changed in v4
+
+Adds 512 minimal-change pairs in [data/contrast](data/contrast), for 1,024 new examples. Each pair changes exactly one detail: the shape in a PNG, the number of tones in a WAV, the points-per-tone rule, or a single lookup-table cell. Both members remain in the same group and split. The validator checks that only the declared input changed and that the target changed too.
+
+The combined synthetic collection now has **2,114 examples** (1,294 train / 410 validation / 410 test). The earlier single-mode and fusion sets are unchanged. The contrast collection has its own 640 train, 192 validation and 192 test rows. The 20 web examples are still staged separately.
+
+For a useful score, count a pair as correct only if both answers are correct. Compare full inputs with text-only or one-media baselines. Write predictions as JSONL with `id` and a structured `prediction`, then run `python score_contrast.py predictions.jsonl --split test` (or use `--split validation`). The scorer reports row and pair accuracy and scores missing predictions as incorrect. Feed only the input and decoded media to the model; pair IDs, order, asset names and intervention metadata are for bookkeeping, not model features. These are controlled synthetic tests, not a real-world benchmark.
+
 ## What changed in v3
 
 Adds **600 cross-modal examples** from 120 original scenes (360 train, 120 validation, 120 test). With the 490 single-mode examples, the usable total is **1,090** (654 train / 218 validation / 218 test). The 20 web-staged rows are unchanged and excluded. For example, a row may ask the model to compare an image and a tone sequence to a manifest, or combine an OBJ mesh's dimensions with a sampled trajectory.

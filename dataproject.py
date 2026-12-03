@@ -17,9 +17,10 @@ import wave
 import zlib
 from recipes import add_v2
 from fusion import add_fusion
+from contrast import add_contrast, validate_pairs
 
 SINGLE_MODES = ("text", "code", "image", "audio", "table", "motion", "mesh")
-MODES = SINGLE_MODES + ("fusion",)
+MODES = SINGLE_MODES + ("fusion", "contrast")
 SPLITS = ("train", "validation", "test")
 USER_AGENT = "SupermixDataProject/0.1 (+https://github.com/kai9987kai/supermix-dataproject)"
 WIKI = "https://www.wikidata.org"
@@ -104,6 +105,7 @@ def generate(root):
             add("mesh","geometry_qa",{"format":"obj","question":"What is the Z span?"},{"z_span":n,"vertices":6,"faces":5},asset(root,"mesh",key,"obj",obj.encode()))
     add_v2(root, collections, asset, png, wav)
     add_fusion(root, collections, asset, png, wav)
+    add_contrast(root, collections, asset, png, wav)
     for (mode,split), rows in collections.items():
         jsonl(root / "data" / mode / f"{split}.jsonl", rows)
 
@@ -190,6 +192,7 @@ def import_wikidata(root, ids):
 
 def validate(root):
     seen, groups, input_splits, asset_splits, counts = set(), {}, {}, {}, Counter()
+    pairs = []
     for mode in MODES:
         for split in SPLITS:
             p = root / "data" / mode / f"{split}.jsonl"
@@ -202,7 +205,9 @@ def validate(root):
                 seen.add(row["id"])
                 if groups.setdefault(row["group"],split) != split:
                     raise ValueError(f"Group leakage: {row['group']}")
-                if mode == "fusion":
+                if mode == "contrast":
+                    pairs.append(row)
+                if mode in {"fusion","contrast"}:
                     refs = row.get("assets")
                     roles = {"image":".png","audio":".wav","mesh":".obj"}
                     if not isinstance(refs,list) or not 1 <= len(refs) <= 2 or "asset" in row:
@@ -229,6 +234,7 @@ def validate(root):
                 if input_splits.setdefault(input_key,split) != split:
                     raise ValueError(f"Input split leakage: {row['id']}")
                 counts[mode] += 1
+    validate_pairs(pairs)
     p = root/"data/web-staging/wikidata.jsonl"
     if p.exists():
         for line in p.read_text(encoding="utf-8").splitlines():
