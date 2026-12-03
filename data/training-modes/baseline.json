@@ -1,0 +1,17 @@
+{
+  "train": {
+    "plan_without_priority_upper_bound": 0.5,
+    "qa_without_records_upper_bound": 0.5,
+    "execution_without_program_upper_bound": 0.5
+  },
+  "validation": {
+    "plan_without_priority_upper_bound": 0.5,
+    "qa_without_records_upper_bound": 0.5,
+    "execution_without_program_upper_bound": 0.5
+  },
+  "test": {
+    "plan_without_priority_upper_bound": 0.5,
+    "qa_without_records_upper_bound": 0.5,
+    "execution_without_program_upper_bound": 0.5
+  }
+}

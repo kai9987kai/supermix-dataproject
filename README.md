@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v15
+
+[Paired training modes](data/training-modes) add **16,200 examples** in three new Hugging Face configurations: preference ranking, grounded answering with evidence or abstention, and register-program execution. Each has split-disjoint pairs, an extended test cohort, and a documented format for preference or supervised training. The corpus now has **144,202 records across 18 public configurations**, excluding staging.
+
 ## What changed in v14
 
 [Memory fork](data/memory-fork) adds **9,600** counterfactual histories that test whether a controller remembers an early cue or switch. The corpus now has **128,002 split records**, excluding unreviewed staging. Each long-test pair has the same last 16 observations and opposite labels. See the [public Hugging Face dataset](https://huggingface.co/datasets/Kai9987kai/supermix-dataproject).
