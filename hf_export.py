@@ -19,6 +19,7 @@ CONFIGS={
     "keydoor":("data/keydoor/{split}.jsonl.gz",),
     "memory_fork":("data/memory-fork/{split}.jsonl.gz",),
     "plant_trial":("data/plant_trial/{split}.jsonl.gz",),
+    "quadrat_fusion":("data/quadrat_fusion/{split}.jsonl.gz",),
     "wildlife_survey":("data/wildlife_survey/{split}.jsonl.gz",),
     "plan_verification":("data/plan_verification/{split}.jsonl.gz",),
     "workflow_imitation":("data/workflow_imitation/{split}.jsonl.gz",),
@@ -37,12 +38,12 @@ CONFIGS={
     "phone_motion":("data/motion-har/{split}.jsonl.gz",),
 }
 LICENSES={
-    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery","plan_verification","plant_trial","wildlife_survey"),"CC0-1.0"),
+    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery","plan_verification","plant_trial","wildlife_survey","quadrat_fusion"),"CC0-1.0"),
     **dict.fromkeys(("lexical","lexical_hard"),"LicenseRef-Princeton-WordNet-3.0"),
     **dict.fromkeys(("appliance_energy","bike_demand","handwritten_digits","wine_quality","phone_motion"),"CC-BY-4.0"),
     **dict.fromkeys(("spoken_digits","paired_digits"),"CC-BY-SA-4.0"),
 }
-NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/plan_verification","data/plant_trial","data/wildlife_survey","data/lexical","data/lexical-hard",
+NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/plan_verification","data/plant_trial","data/wildlife_survey","data/quadrat_fusion","data/lexical","data/lexical-hard",
        "data/timeseries","data/real","data/speech","data/paired-digits","data/motion-har")
 NOTE_NAMES={"README.md","LICENSE-WORDNET.txt","manifest.json","baseline.json"}
 FIELDS=("id","group","split","mode","task","license","input_json","target_json","source_json",
@@ -147,6 +148,8 @@ For offline demonstrations, outage recovery, and scoring, see the [workflow note
 The [plan-verification notes](source-notes/plan_verification/README.md) cover paired verdicts, first-error labels, and budget constraints.
 
 See the [plant-trial](source-notes/plant_trial/README.md) and [wildlife-survey](source-notes/wildlife_survey/README.md) notes for the two synthetic biology and ecology reasoning tasks.
+
+See [quadrat fusion](source-notes/quadrat_fusion/README.md) for the paired plant-raster and field-note task.
 
 ## Attribution and licences
 

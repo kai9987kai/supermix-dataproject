@@ -1,0 +1,17 @@
+{
+  "train": {
+    "raster": 0.5,
+    "field_note": 0.5,
+    "image_and_threshold": 0.5
+  },
+  "validation": {
+    "raster": 0.5,
+    "field_note": 0.5,
+    "image_and_threshold": 0.5
+  },
+  "test": {
+    "raster": 0.5,
+    "field_note": 0.5,
+    "image_and_threshold": 0.5
+  }
+}

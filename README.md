@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v19
+
+[Quadrat fusion](data/quadrat_fusion) adds **6,400 synthetic visual ecology rows**, bringing the total to **172,202 rows across 24 public configurations**. Every group crosses two categorical plant maps with two field notes and controls for image-only or note-only predictions.
+
 ## What changed in v18
 
 Two synthetic biology and ecology configurations add **9,600 rows**. [Plant trials](data/plant_trial) teach how to compare growth between treatments when starting heights vary. [Wildlife surveys](data/wildlife_survey) teach how to update occupancy estimates when visits were missed or nothing was detected. Both provide paired examples, held-out longer inputs and documented shortcut controls. Total: **165,802 rows across 23 public configurations**.
