@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v13
+
+[Key-and-door planning](data/keydoor) adds **4,800** paired route tasks. The only difference within a pair is whether the agent starts with the key. The corpus now has **118,402 split records** excluding unreviewed web staging. The dataset-only Hugging Face export uses Parquet with per-configuration licences and does not copy this private checkout.
+
 ## What changed in v12
 
 [Spelling-controlled WordNet](data/lexical-hard) adds **12,141** synonym and broader-category questions without shared character trigrams or unequal short n-gram overlap. The side-by-side spelling baselines show what the control removes. The repository now has **113,602 examples** across split collections, excluding web staging.

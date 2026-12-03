@@ -1,0 +1,28 @@
+{
+  "license": "CC0-1.0",
+  "seed": 2579057,
+  "shards": {
+    "test": {
+      "layouts": 150,
+      "reachable": 450,
+      "ring": 300,
+      "rows": 600,
+      "sha256": "347ad911b6bb4daf6d64ca422710e0cad9e4e2c0de6762cf84e93e4eefd4f9b4"
+    },
+    "train": {
+      "layouts": 900,
+      "reachable": 2700,
+      "ring": 0,
+      "rows": 3600,
+      "sha256": "7bb204dd084b9098c94ea8d16e1cd278e6629f44df9a6b91b768186cb916a2c2"
+    },
+    "validation": {
+      "layouts": 150,
+      "reachable": 450,
+      "ring": 0,
+      "rows": 600,
+      "sha256": "ed3ecdcc89f4a20201dffa7d0327b30480be30ecfd50d95f8db7680b49ff1ae5"
+    }
+  },
+  "version": 1
+}
