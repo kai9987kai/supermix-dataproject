@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v7
+
+[WordNet vocabulary snapshots](data/lexical) add **22,170** real-relation questions: 12,000 synonym and 10,170 broader-category choices. The dataset bank now has **71,362** records across its split collections, excluding web staging. The lexical splits keep normalised lemmas disjoint, including distractors. Verify the snapshots with `python lexical.py verify`.
+
 ## What changed in v6
 
 [Real time-series snapshots](data/timeseries) add **36,138 one-hour-ahead forecasting windows**: 19,684 for appliance energy and 16,454 for hourly bike rentals. The repo contains **49,192 examples across its split datasets**; the 20 Wikidata staging records are not included. The forecast windows have sealed chronological boundaries and a last-observation baseline for each split. Run `python timeseries.py verify` to check the six gzip-compressed JSONL shards offline.
