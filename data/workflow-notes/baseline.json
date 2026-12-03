@@ -1,0 +1,14 @@
+{
+  "train": {
+    "reuse_pre_outage_plan_success": 0.5,
+    "reuse_pre_outage_plan_pair_success": 0.0
+  },
+  "validation": {
+    "reuse_pre_outage_plan_success": 0.5,
+    "reuse_pre_outage_plan_pair_success": 0.0
+  },
+  "test": {
+    "reuse_pre_outage_plan_success": 0.5,
+    "reuse_pre_outage_plan_pair_success": 0.0
+  }
+}

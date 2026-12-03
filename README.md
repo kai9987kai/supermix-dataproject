@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v16
+
+[Workflow imitation and recovery](data/workflow-notes) add **7,200 rows**: 2,400 verified action traces and 4,800 paired decisions after a simulated station outage. Both recovery examples start from the same partially completed workflow, but one outage invalidates the old plan and the other does not. Total: **151,402 rows across 20 public configurations**.
+
 ## What changed in v15
 
 [Paired training modes](data/training-modes) add **16,200 examples** in three new Hugging Face configurations: preference ranking, grounded answering with evidence or abstention, and register-program execution. Each has split-disjoint pairs, an extended test cohort, and a documented format for preference or supervised training. The corpus now has **144,202 records across 18 public configurations**, excluding staging.

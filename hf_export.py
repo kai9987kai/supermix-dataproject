@@ -18,6 +18,8 @@ CONFIGS={
     "grid_planning":("data/grid-planning/{split}.jsonl.gz",),
     "keydoor":("data/keydoor/{split}.jsonl.gz",),
     "memory_fork":("data/memory-fork/{split}.jsonl.gz",),
+    "workflow_imitation":("data/workflow_imitation/{split}.jsonl.gz",),
+    "workflow_recovery":("data/workflow_recovery/{split}.jsonl.gz",),
     "plan_preference":("data/plan_preference/{split}.jsonl.gz",),
     "grounded_lookup":("data/grounded_lookup/{split}.jsonl.gz",),
     "state_execution":("data/state_execution/{split}.jsonl.gz",),
@@ -32,12 +34,12 @@ CONFIGS={
     "phone_motion":("data/motion-har/{split}.jsonl.gz",),
 }
 LICENSES={
-    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution"),"CC0-1.0"),
+    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery"),"CC0-1.0"),
     **dict.fromkeys(("lexical","lexical_hard"),"LicenseRef-Princeton-WordNet-3.0"),
     **dict.fromkeys(("appliance_energy","bike_demand","handwritten_digits","wine_quality","phone_motion"),"CC-BY-4.0"),
     **dict.fromkeys(("spoken_digits","paired_digits"),"CC-BY-SA-4.0"),
 }
-NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/lexical","data/lexical-hard",
+NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/lexical","data/lexical-hard",
        "data/timeseries","data/real","data/speech","data/paired-digits","data/motion-har")
 NOTE_NAMES={"README.md","LICENSE-WORDNET.txt","manifest.json","baseline.json"}
 FIELDS=("id","group","split","mode","task","license","input_json","target_json","source_json",
@@ -117,7 +119,7 @@ def card(counts,repo):
 
 # SUPERMIX Dataproject
 
-**{total:,} examples across {len(CONFIGS)} configurations**, for testing small models on routing, recognition, forecasting, lexical reasoning, grid planning, grounded lookup, preference ranking, and program execution. This is a public dataset-only snapshot, not a trained model. Different configurations should normally be scored separately. The count includes derived pairs and overlapping time windows, not {total:,} independent observations. Unreviewed web staging is excluded.
+**{total:,} examples across {len(CONFIGS)} configurations**, for testing small models on routing, recognition, forecasting, lexical reasoning, grid planning, grounded lookup, preference ranking, program execution, and multi-step workflow recovery. This is a public dataset-only snapshot, not a trained model. Different configurations should normally be scored separately. The count includes derived pairs and overlapping time windows, not {total:,} independent observations. Unreviewed web staging is excluded.
 
 {chr(10).join(rows)}
 
@@ -136,6 +138,8 @@ target = json.loads(item["target_json"])
 Objects are JSON strings so all Parquet shards have a stable schema. Use only `input_json` and the resolved assets at inference. Targets, opaque IDs, group metadata, and references are not predictors. For `paired_digits`, the IDs and configuration names in `refs_json` resolve to the same split of `spoken_digits` and `handwritten_digits`; use the two source input payloads, not their targets. Other assets referenced by `assets_json` are provided separately in `media-assets.zip`. Entries preserve their `assets/...` relative paths and checksums.
 
 For preference training and supervised lookup or execution, see the [training examples](source-notes/training-modes/README.md).
+
+For offline demonstrations, outage recovery, and scoring, see the [workflow notes](source-notes/workflow-notes/README.md).
 
 ## Attribution and licences
 
