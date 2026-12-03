@@ -1,0 +1,115 @@
+{
+  "archive": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+  "archive_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+  "channels": [
+    "acc_x",
+    "acc_y",
+    "acc_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z"
+  ],
+  "doi": "https://doi.org/10.24432/C54S4K",
+  "encoding": "b64-s8-mean8-time-major-v1",
+  "frames_per_mean": 8,
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "quantisation_scale": [
+    64,
+    64,
+    64,
+    32,
+    32,
+    32
+  ],
+  "raw_frames": 128,
+  "sample_rate_hz": 50,
+  "schema": 1,
+  "shape": [
+    16,
+    6
+  ],
+  "shards": {
+    "test": {
+      "clipped_scalar_values": 0,
+      "dropped_exact_cross_split": 0,
+      "label_counts": {
+        "lying": 537,
+        "sitting": 491,
+        "standing": 532,
+        "walking": 496,
+        "walking_downstairs": 420,
+        "walking_upstairs": 471
+      },
+      "rows": 2947,
+      "sha256": "dfb3e25cfc6322fb44d6852f97c5ff100bcdb703df5026c9e8c939aa5907c6c8",
+      "source_windows": 2947,
+      "subjects": [
+        2,
+        4,
+        9,
+        10,
+        12,
+        13,
+        18,
+        20,
+        24
+      ]
+    },
+    "train": {
+      "clipped_scalar_values": 1,
+      "dropped_exact_cross_split": 0,
+      "label_counts": {
+        "lying": 1232,
+        "sitting": 1115,
+        "standing": 1181,
+        "walking": 1015,
+        "walking_downstairs": 848,
+        "walking_upstairs": 915
+      },
+      "rows": 6306,
+      "sha256": "86c5f87e2d6b555e0f2e643170280079b3686ed51d38165f08f2811df890c8ae",
+      "source_windows": 6306,
+      "subjects": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        11,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        30
+      ]
+    },
+    "validation": {
+      "clipped_scalar_values": 0,
+      "dropped_exact_cross_split": 0,
+      "label_counts": {
+        "lying": 175,
+        "sitting": 171,
+        "standing": 193,
+        "walking": 211,
+        "walking_downstairs": 138,
+        "walking_upstairs": 158
+      },
+      "rows": 1046,
+      "sha256": "63a4c57ff71dbc6b61e38f0aae622ccb0e6029652e9b9e003ec5a9a547ebfc17",
+      "source_windows": 1046,
+      "subjects": [
+        1,
+        14,
+        27
+      ]
+    }
+  }
+}

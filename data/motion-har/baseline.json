@@ -1,0 +1,32 @@
+{
+  "fit_split": "train",
+  "method": "train_centroids_of_scaled_per_channel_mean_and_std",
+  "results": {
+    "test": {
+      "accuracy": 0.7536477774007465,
+      "majority_accuracy": 0.18221920597217509,
+      "recall_by_activity": {
+        "lying": 0.9199255121042831,
+        "sitting": 0.6883910386965377,
+        "standing": 0.8721804511278195,
+        "walking": 0.8568548387096774,
+        "walking_downstairs": 0.6023809523809524,
+        "walking_upstairs": 0.524416135881104
+      },
+      "rows": 2947
+    },
+    "validation": {
+      "accuracy": 0.7638623326959847,
+      "majority_accuracy": 0.16730401529636713,
+      "recall_by_activity": {
+        "lying": 0.9771428571428571,
+        "sitting": 0.8245614035087719,
+        "standing": 1.0,
+        "walking": 0.5213270142180095,
+        "walking_downstairs": 0.42028985507246375,
+        "walking_upstairs": 0.7974683544303798
+      },
+      "rows": 1046
+    }
+  }
+}
