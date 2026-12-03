@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v6
+
+[Real time-series snapshots](data/timeseries) add **36,138 one-hour-ahead forecasting windows**: 19,684 for appliance energy and 16,454 for hourly bike rentals. The repo contains **49,192 examples across its split datasets**; the 20 Wikidata staging records are not included. The forecast windows have sealed chronological boundaries and a last-observation baseline for each split. Run `python timeseries.py verify` to check the six gzip-compressed JSONL shards offline.
+
 ## What changed in v5
 
 [Real-data snapshots](data/real) add openly licensed handwritten-digit and physicochemical table records. They have separate train, validation and test shards, source attribution, and pinned checksums. Use `python realdata.py verify` to check the committed snapshots. The synthetic fixtures and Wikidata staging remain unchanged.

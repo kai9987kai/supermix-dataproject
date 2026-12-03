@@ -1,0 +1,85 @@
+{
+  "datasets": {
+    "appliance-energy": {
+      "archive": "https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip",
+      "archive_sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+      "creator": "L. Candanedo (2017)",
+      "doi": "https://doi.org/10.24432/C5VC8G",
+      "horizon_steps": 6,
+      "member": "energydata_complete.csv",
+      "shards": {
+        "test": {
+          "persistence_mae": 46.504755,
+          "rows": 2944,
+          "sha256": "baf765f4464ffac3b0f3cdd33f8bdd055942ba14ec8dd451a5cb4f773a95abe1",
+          "source_end": "2016-05-27T18:00:00",
+          "source_points": 2961,
+          "source_start": "2016-05-07T04:40:00"
+        },
+        "train": {
+          "persistence_mae": 60.405885,
+          "rows": 13797,
+          "sha256": "5a1f18827a269c1e1a20b0b8f7ae16b061b6cf2566ecb3f9c8f8e027353702e4",
+          "source_end": "2016-04-16T15:10:00",
+          "source_points": 13814,
+          "source_start": "2016-01-11T17:00:00"
+        },
+        "validation": {
+          "persistence_mae": 50.648998,
+          "rows": 2943,
+          "sha256": "2db639fcd7c193125433b5150de2ca4881a082492047b3f6e52865a0480f3ae8",
+          "source_end": "2016-05-07T04:30:00",
+          "source_points": 2960,
+          "source_start": "2016-04-16T15:20:00"
+        }
+      },
+      "source_points": 19735,
+      "step_minutes": 10,
+      "title": "Appliances Energy Prediction",
+      "unit": "Wh per 10-minute interval",
+      "value": "Appliances"
+    },
+    "bike-demand": {
+      "archive": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+      "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+      "creator": "H. Fanaee-T (2013)",
+      "doi": "https://doi.org/10.24432/C5W894",
+      "horizon_steps": 1,
+      "member": "hour.csv",
+      "shards": {
+        "test": {
+          "persistence_mae": 81.737673,
+          "rows": 2535,
+          "sha256": "640ee03705a27fb3301adcdc3d98a392d7c89f77a53dc68eb04e9b2b0d479f85",
+          "source_end": "2012-12-31T23:00:00",
+          "source_points": 2607,
+          "source_start": "2012-09-12T17:00:00"
+        },
+        "train": {
+          "persistence_mae": 57.022783,
+          "rows": 11324,
+          "sha256": "b57631dc76d77a724dd64df413405cf06f215b78015da92f4f6ec49869a5fc4a",
+          "source_end": "2012-05-27T01:00:00",
+          "source_points": 12165,
+          "source_start": "2011-01-01T00:00:00"
+        },
+        "validation": {
+          "persistence_mae": 92.160694,
+          "rows": 2595,
+          "sha256": "bf33e0da5f5f97f24b3caec997c5a6e72f298a5a7e4cd560df4022d7be3478ae",
+          "source_end": "2012-09-12T16:00:00",
+          "source_points": 2607,
+          "source_start": "2012-05-27T02:00:00"
+        }
+      },
+      "source_points": 17379,
+      "step_minutes": 60,
+      "title": "Bike Sharing",
+      "unit": "rentals per hour",
+      "value": "cnt"
+    }
+  },
+  "history": 12,
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "version": 1
+}
