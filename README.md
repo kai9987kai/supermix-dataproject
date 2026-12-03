@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v5
+
+[Real-data snapshots](data/real) add openly licensed handwritten-digit and physicochemical table records. They have separate train, validation and test shards, source attribution, and pinned checksums. Use `python realdata.py verify` to check the committed snapshots. The synthetic fixtures and Wikidata staging remain unchanged.
+
 ## What changed in v4
 
 Adds 512 minimal-change pairs in [data/contrast](data/contrast), for 1,024 new examples. Each pair changes exactly one detail: the shape in a PNG, the number of tones in a WAV, the points-per-tone rule, or a single lookup-table cell. Both members remain in the same group and split. The validator checks that only the declared input changed and that the target changed too.

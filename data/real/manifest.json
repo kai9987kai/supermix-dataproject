@@ -1,0 +1,90 @@
+{
+  "datasets": {
+    "optdigits": {
+      "archive": "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip",
+      "archive_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+      "conflicting_rows_dropped": 0,
+      "creators": "E. Alpaydin and C. Kaynak (1998)",
+      "doi": "https://doi.org/10.24432/C50P49",
+      "label_counts": {
+        "0": 554,
+        "1": 571,
+        "2": 557,
+        "3": 572,
+        "4": 568,
+        "5": 558,
+        "6": 558,
+        "7": 566,
+        "8": 554,
+        "9": 562
+      },
+      "members": [
+        "optdigits.tra",
+        "optdigits.tes"
+      ],
+      "mode": "image",
+      "page": "https://archive.ics.uci.edu/dataset/80/optical%2Brecognition%2Bof%2Bhandwritten%2Bdigits",
+      "same_label_duplicates_dropped": 0,
+      "shards": {
+        "test": {
+          "rows": 1797,
+          "sha256": "d2b1750ba844481fa428d397ed451df040c8b17de7365d5540d54094bf445a53"
+        },
+        "train": {
+          "rows": 3226,
+          "sha256": "02e7721866af94d42dd28eacc18f2e3163c64acdc99433869c411dbadf8d0c2d"
+        },
+        "validation": {
+          "rows": 597,
+          "sha256": "24cc3b6f12160aff8096a08372cda27985c94d7b02ee1c882f97d51a11933650"
+        }
+      },
+      "source_rows": 5620,
+      "task": "digit_classification",
+      "title": "Optical Recognition of Handwritten Digits"
+    },
+    "wine-quality": {
+      "archive": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+      "archive_sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "conflicting_rows_dropped": 0,
+      "creators": "P. Cortez, A. Cerdeira, F. Almeida, T. Matos and J. Reis (2009)",
+      "doi": "https://doi.org/10.24432/C56S3T",
+      "label_counts": {
+        "3": 30,
+        "4": 206,
+        "5": 1752,
+        "6": 2323,
+        "7": 856,
+        "8": 148,
+        "9": 5
+      },
+      "members": [
+        "winequality-red.csv",
+        "winequality-white.csv"
+      ],
+      "mode": "table",
+      "page": "https://archive.ics.uci.edu/dataset/186/wine%2Bquality",
+      "same_label_duplicates_dropped": 1177,
+      "shards": {
+        "test": {
+          "rows": 788,
+          "sha256": "94f0680be7881cd6910c6c1db8fa12206deab295eb5df23bfc95e07746004f51"
+        },
+        "train": {
+          "rows": 3759,
+          "sha256": "9a6f58c83b764e055ad261dcdf2944c5ebac2071e6f18a25b317700d269f9fdd"
+        },
+        "validation": {
+          "rows": 773,
+          "sha256": "e119ff66b85969d57c7e8b7575fa3a9a9ac712d92112c4773b4c77850f6d7d1a"
+        }
+      },
+      "source_rows": 6497,
+      "task": "ordinal_quality_prediction",
+      "title": "Wine Quality"
+    }
+  },
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "version": 1
+}
