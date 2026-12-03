@@ -1,0 +1,28 @@
+{
+  "license": "CC0-1.0",
+  "schema": 1,
+  "seed": 260311,
+  "shards": {
+    "test": {
+      "familiar": 800,
+      "long": 800,
+      "pairs": 800,
+      "rows": 1600,
+      "sha256": "5a7e58a2cbd93c448937cbb0887fabec98fb3ea47086a0ab45727d9c043848e5"
+    },
+    "train": {
+      "familiar": 6400,
+      "long": 0,
+      "pairs": 3200,
+      "rows": 6400,
+      "sha256": "8ceb1c2b77fb59e21fe9decfcd16eb1e3b21902992ae103f7146cd270ecac91e"
+    },
+    "validation": {
+      "familiar": 1600,
+      "long": 0,
+      "pairs": 800,
+      "rows": 1600,
+      "sha256": "ea1b8a6eaf899596a9266af2704fec7b29f769afefc3bfba3a2e4707d1872556"
+    }
+  }
+}

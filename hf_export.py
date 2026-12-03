@@ -17,6 +17,7 @@ CONFIGS={
     "contrast":("data/contrast/{split}.jsonl",),
     "grid_planning":("data/grid-planning/{split}.jsonl.gz",),
     "keydoor":("data/keydoor/{split}.jsonl.gz",),
+    "memory_fork":("data/memory-fork/{split}.jsonl.gz",),
     "lexical":tuple(f"data/lexical/{{split}}-{t}.jsonl.gz" for t in ("synonym","broader_category")),
     "lexical_hard":("data/lexical-hard/{split}.jsonl.gz",),
     "appliance_energy":("data/timeseries/appliance-energy/{split}.jsonl.gz",),
@@ -28,12 +29,12 @@ CONFIGS={
     "phone_motion":("data/motion-har/{split}.jsonl.gz",),
 }
 LICENSES={
-    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor"),"CC0-1.0"),
+    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork"),"CC0-1.0"),
     **dict.fromkeys(("lexical","lexical_hard"),"LicenseRef-Princeton-WordNet-3.0"),
     **dict.fromkeys(("appliance_energy","bike_demand","handwritten_digits","wine_quality","phone_motion"),"CC-BY-4.0"),
     **dict.fromkeys(("spoken_digits","paired_digits"),"CC-BY-SA-4.0"),
 }
-NOTES=("data/grid-planning","data/keydoor","data/lexical","data/lexical-hard",
+NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/lexical","data/lexical-hard",
        "data/timeseries","data/real","data/speech","data/paired-digits","data/motion-har")
 NOTE_NAMES={"README.md","LICENSE-WORDNET.txt","manifest.json","baseline.json"}
 FIELDS=("id","group","split","mode","task","license","input_json","target_json","source_json",
@@ -270,13 +271,46 @@ def release(out,repo,commit):
         raise ValueError("Public manifest mismatch")
     return {"url":f"https://huggingface.co/datasets/{repo}","commit":commit,"public":True}
 
+def refresh(out,repo,parent_commit):
+    from huggingface_hub import HfApi,hf_hub_download
+    checked=verify(out)
+    api=HfApi()
+    if repo.split("/",1)[0].casefold()!=api.whoami()["name"].casefold():
+        raise ValueError("Wrong Hugging Face account")
+    before=api.dataset_info(repo)
+    if not parent_commit or before.private or before.sha!=parent_commit:
+        raise ValueError("Unexpected Hub visibility or revision")
+    remote=Path(hf_hub_download(repo,"release-manifest.json",repo_type="dataset",
+                               revision=parent_commit,token=False))
+    old=json.loads(remote.read_bytes())
+    new=json.loads((out/"release-manifest.json").read_bytes())
+    for file,info in old["files"].items():
+        if file not in new["files"] or (file.endswith(".parquet") and new["files"][file]!=info):
+            raise ValueError(f"Prior dataset files changed: {file}")
+    expected=set(new["files"])|{"release-manifest.json"}
+    if set(api.list_repo_files(repo,repo_type="dataset",revision=parent_commit))-expected-{".gitattributes"}:
+        raise ValueError("There are public files outside the verified release")
+    info=api.upload_folder(repo_id=repo,repo_type="dataset",folder_path=out,
+                           parent_commit=parent_commit,commit_message="Add paired memory-fork challenge")
+    after=HfApi(token=False).dataset_info(repo,token=False)
+    if after.private or after.sha!=info.oid:
+        raise ValueError("New public revision did not verify")
+    shipped=hf_hub_download(repo,"release-manifest.json",repo_type="dataset",revision=info.oid,token=False)
+    if Path(shipped).read_bytes()!=(out/"release-manifest.json").read_bytes():
+        raise ValueError("Public manifest mismatch")
+    sample="data/memory_fork/test.parquet"
+    downloaded=hf_hub_download(repo,sample,repo_type="dataset",revision=info.oid,token=False)
+    if sha(Path(downloaded).read_bytes())!=new["files"][sample]["sha256"]:
+        raise ValueError("Public memory data checksum mismatch")
+    return {**checked,"commit":info.oid,"public":True,"url":f"https://huggingface.co/datasets/{repo}"}
+
 if __name__=="__main__":
     a=argparse.ArgumentParser(description=__doc__)
-    a.add_argument("command",choices=("export","verify","stage","upload","release"))
+    a.add_argument("command",choices=("export","verify","stage","upload","release","refresh"))
     a.add_argument("out",type=Path)
     a.add_argument("--repo",default=REPO)
     a.add_argument("--commit")
     args=a.parse_args()
     print(json.dumps({"export":lambda:export(args.out,args.repo),"verify":lambda:verify(args.out),
                       "stage":lambda:stage(args.out,args.repo),"upload":lambda:upload(args.out,args.repo),
-                      "release":lambda:release(args.out,args.repo,args.commit)}[args.command](),sort_keys=True))
+                      "release":lambda:release(args.out,args.repo,args.commit),"refresh":lambda:refresh(args.out,args.repo,args.commit)}[args.command](),sort_keys=True))

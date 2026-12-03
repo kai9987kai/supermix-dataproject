@@ -1,0 +1,36 @@
+{
+  "test": {
+    "familiar": {
+      "full_history_accuracy": 1.0,
+      "last_16_both_correct": 0.635,
+      "last_16_row_accuracy": 0.7775,
+      "last_1_both_correct": 0.0,
+      "last_1_row_accuracy": 0.5,
+      "last_4_both_correct": 0.0625,
+      "last_4_row_accuracy": 0.5075,
+      "rows": 800
+    },
+    "long": {
+      "full_history_accuracy": 1.0,
+      "last_16_both_correct": 0.0,
+      "last_16_row_accuracy": 0.5,
+      "last_1_both_correct": 0.0,
+      "last_1_row_accuracy": 0.5,
+      "last_4_both_correct": 0.0,
+      "last_4_row_accuracy": 0.5,
+      "rows": 800
+    }
+  },
+  "validation": {
+    "familiar": {
+      "full_history_accuracy": 1.0,
+      "last_16_both_correct": 0.63875,
+      "last_16_row_accuracy": 0.77625,
+      "last_1_both_correct": 0.0,
+      "last_1_row_accuracy": 0.5,
+      "last_4_both_correct": 0.05875,
+      "last_4_row_accuracy": 0.4925,
+      "rows": 1600
+    }
+  }
+}

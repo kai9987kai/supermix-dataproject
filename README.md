@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v14
+
+[Memory fork](data/memory-fork) adds **9,600** counterfactual histories that test whether a controller remembers an early cue or switch. The corpus now has **128,002 split records**, excluding unreviewed staging. Each long-test pair has the same last 16 observations and opposite labels. See the [public Hugging Face dataset](https://huggingface.co/datasets/Kai9987kai/supermix-dataproject).
+
 ## What changed in v13
 
 [Key-and-door planning](data/keydoor) adds **4,800** paired route tasks. The only difference within a pair is whether the agent starts with the key. The corpus now has **118,402 split records** excluding unreviewed web staging. The dataset-only Hugging Face export uses Parquet with per-configuration licences and does not copy this private checkout.
