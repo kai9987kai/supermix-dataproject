@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v18
+
+Two synthetic biology and ecology configurations add **9,600 rows**. [Plant trials](data/plant_trial) teach how to compare growth between treatments when starting heights vary. [Wildlife surveys](data/wildlife_survey) teach how to update occupancy estimates when visits were missed or nothing was detected. Both provide paired examples, held-out longer inputs and documented shortcut controls. Total: **165,802 rows across 23 public configurations**.
+
 ## What changed in v17
 
 [Plan verification](data/plan_verification) adds **4,800 paired audit examples** over existing workflow scenarios. The new task checks proposed actions against station availability, execution order, and budget, and labels the first failure. The dataset now contains **156,202 rows across 21 public configurations**.

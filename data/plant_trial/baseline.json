@@ -1,0 +1,11 @@
+{
+  "train": {
+    "omission_accuracy_ceiling": 0.5
+  },
+  "validation": {
+    "omission_accuracy_ceiling": 0.5
+  },
+  "test": {
+    "omission_accuracy_ceiling": 0.5
+  }
+}

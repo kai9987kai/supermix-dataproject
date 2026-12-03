@@ -1,0 +1,7 @@
+# Wildlife survey reasoning
+
+Original synthetic CC0 dataset. It teaches the difference between a missed visit, a completed visit with no sighting, and evidence of absence. The input supplies a hypothetical occupancy prior and scheduled detection probabilities. The model returns a posterior in basis points and whether it is at least 50%. There are no real locations, taxa, observations or sensitive species records. The set's simplifying assumptions do not justify field or conservation recommendations.
+
+The 4,800 records are 2,400 paired scenarios (3,200 train rows, 800 validation, and 800 test). Each pair preserves the prior, scheduled probabilities and observation counts. It swaps which scheduled visit actually happened: a weaker or stronger visit that recorded no sighting. Training and validation use three to six scheduled visits; half the test rows have seven to nine. This particular release includes no positive sightings. The posterior is computed using exact rational arithmetic under the assumptions stated in each prompt.
+
+Parse input_json and target_json separately. Report probability error in basis points, threshold accuracy, and both-sides threshold accuracy grouped by group. Without knowing which observation goes with which scheduled probability, the theoretical best binary accuracy is 50%. This control does not rule out other shortcuts and is not a trained-model result.
