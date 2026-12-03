@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v12
+
+[Spelling-controlled WordNet](data/lexical-hard) adds **12,141** synonym and broader-category questions without shared character trigrams or unequal short n-gram overlap. The side-by-side spelling baselines show what the control removes. The repository now has **113,602 examples** across split collections, excluding web staging.
+
 ## What changed in v11
 
 [Grid-world planning](data/grid-planning) adds **10,800** route and reachability queries over 1,800 layouts, with verified shortest paths and a test-only obstacle family. The repository now has **101,461 examples** across the split collections, excluding web staging. The earlier datasets remain unchanged.

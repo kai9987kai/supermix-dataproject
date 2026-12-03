@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52",
+  "constraint": "same length and unigram/bigram overlap stats; zero shared trigrams; matching endpoint flags",
+  "license": "LicenseRef-Princeton-WordNet-3.0",
+  "license_sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f",
+  "shards": {
+    "test": {
+      "rows": 1660,
+      "sha256": "f81c42dfa434ad1339aef1e0a96bf2712f310a9c4f588d8c68c3126ce0678655",
+      "tasks": {
+        "broader_category": 560,
+        "synonym": 1100
+      }
+    },
+    "train": {
+      "rows": 8800,
+      "sha256": "f05bdd86a229d40bfa13df07d666c64ed9dc1c41119cb95c78639961ad6daa6f",
+      "tasks": {
+        "broader_category": 4400,
+        "synonym": 4400
+      }
+    },
+    "validation": {
+      "rows": 1681,
+      "sha256": "b61ebc71ff24cdffcf63d16cd9dde57cd7425e400eb299dfc9f6cd0ced49e745",
+      "tasks": {
+        "broader_category": 581,
+        "synonym": 1100
+      }
+    }
+  },
+  "version": 1
+}
