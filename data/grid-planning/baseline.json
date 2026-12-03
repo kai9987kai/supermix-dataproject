@@ -1,0 +1,58 @@
+{
+  "method": "wall_blind_manhattan",
+  "results": {
+    "test": {
+      "all": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.8288888888888889,
+        "optimal_first_step_on_reachable": 0.7722222222222223,
+        "reachable": 900,
+        "rows": 1800
+      },
+      "divider": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.8711111111111111,
+        "optimal_first_step_on_reachable": 0.8266666666666667,
+        "reachable": 225,
+        "rows": 450
+      },
+      "ring": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.7866666666666666,
+        "optimal_first_step_on_reachable": 0.7333333333333333,
+        "reachable": 450,
+        "rows": 900
+      },
+      "switchback": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.8711111111111111,
+        "optimal_first_step_on_reachable": 0.7955555555555556,
+        "reachable": 225,
+        "rows": 450
+      }
+    },
+    "validation": {
+      "all": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.8766666666666667,
+        "optimal_first_step_on_reachable": 0.7844444444444445,
+        "reachable": 900,
+        "rows": 1800
+      },
+      "divider": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.88,
+        "optimal_first_step_on_reachable": 0.7844444444444445,
+        "reachable": 450,
+        "rows": 900
+      },
+      "switchback": {
+        "always_reachable_accuracy": 0.5,
+        "exact_distance_on_reachable": 0.8733333333333333,
+        "optimal_first_step_on_reachable": 0.7844444444444445,
+        "reachable": 450,
+        "rows": 900
+      }
+    }
+  }
+}

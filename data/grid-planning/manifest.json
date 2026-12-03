@@ -1,0 +1,39 @@
+{
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "schema": 1,
+  "seed": 1203901,
+  "shards": {
+    "test": {
+      "by_family": {
+        "divider": 450,
+        "ring": 900,
+        "switchback": 450
+      },
+      "maps": 300,
+      "reachable": 900,
+      "rows": 1800,
+      "sha256": "53732e6eb47e335272e16b2c310f695a208ad086b6f14eaeb61a507ee44f17c5"
+    },
+    "train": {
+      "by_family": {
+        "divider": 3600,
+        "switchback": 3600
+      },
+      "maps": 1200,
+      "reachable": 3600,
+      "rows": 7200,
+      "sha256": "7d4892c18a8b623bbc8210f806ee576a52607c7435e4665cf6c7e6abe0f0410a"
+    },
+    "validation": {
+      "by_family": {
+        "divider": 900,
+        "switchback": 900
+      },
+      "maps": 300,
+      "reachable": 900,
+      "rows": 1800,
+      "sha256": "6dde18e7d2fbb82326ef89f4ac586266eeaabd9bd3c41b942c4c4a0a8e1cfec0"
+    }
+  }
+}
