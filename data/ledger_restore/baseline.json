@@ -1,0 +1,14 @@
+{
+  "train": {
+    "ignore_restores_verdict_accuracy": 0.5,
+    "ignore_restores_pair_accuracy": 0.0
+  },
+  "validation": {
+    "ignore_restores_verdict_accuracy": 0.5,
+    "ignore_restores_pair_accuracy": 0.0
+  },
+  "test": {
+    "ignore_restores_verdict_accuracy": 0.5,
+    "ignore_restores_pair_accuracy": 0.0
+  }
+}
