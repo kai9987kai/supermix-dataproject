@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v22
+
+[Exact unit conversion chains](data/unit_chains) adds **8,000 synthetic examples** for composing and reversing conversion ratios. Half of test uses three to five hops, more than any training example. Total: **197,802 rows across 27 public configurations**.
+
 ## What changed in v21
 
 [Ledger restoration timing](data/ledger_restore) adds **9,600 synthetic examples** where crossing the cutoff flips the correct verdict. Ignoring restores reaches 50% per row but solves none of the complete pairs. The dataset now has **189,802 rows across 26 public configurations**, with prior configurations unchanged.

@@ -1,0 +1,17 @@
+{
+  "train": {
+    "two_hop_coverage": 1.0,
+    "frozen_rate_row_accuracy": 0.5,
+    "frozen_rate_pair_accuracy": 0.0
+  },
+  "validation": {
+    "two_hop_coverage": 1.0,
+    "frozen_rate_row_accuracy": 0.5,
+    "frozen_rate_pair_accuracy": 0.0
+  },
+  "test": {
+    "two_hop_coverage": 0.5,
+    "frozen_rate_row_accuracy": 0.5,
+    "frozen_rate_pair_accuracy": 0.0
+  }
+}

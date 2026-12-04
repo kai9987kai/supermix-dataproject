@@ -22,6 +22,7 @@ CONFIGS={
     "quadrat_fusion":("data/quadrat_fusion/{split}.jsonl.gz",),
     "ledger_reconciliation":("data/ledger_reconciliation/{split}.jsonl.gz",),
     "ledger_restore":("data/ledger_restore/{split}.jsonl.gz",),
+    "unit_chains":("data/unit_chains/{split}.jsonl.gz",),
     "wildlife_survey":("data/wildlife_survey/{split}.jsonl.gz",),
     "plan_verification":("data/plan_verification/{split}.jsonl.gz",),
     "workflow_imitation":("data/workflow_imitation/{split}.jsonl.gz",),
@@ -40,12 +41,12 @@ CONFIGS={
     "phone_motion":("data/motion-har/{split}.jsonl.gz",),
 }
 LICENSES={
-    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery","plan_verification","plant_trial","wildlife_survey","quadrat_fusion","ledger_reconciliation","ledger_restore"),"CC0-1.0"),
+    **dict.fromkeys(("synthetic","fusion","contrast","grid_planning","keydoor","memory_fork","plan_preference","grounded_lookup","state_execution","workflow_imitation","workflow_recovery","plan_verification","plant_trial","wildlife_survey","quadrat_fusion","ledger_reconciliation","ledger_restore","unit_chains"),"CC0-1.0"),
     **dict.fromkeys(("lexical","lexical_hard"),"LicenseRef-Princeton-WordNet-3.0"),
     **dict.fromkeys(("appliance_energy","bike_demand","handwritten_digits","wine_quality","phone_motion"),"CC-BY-4.0"),
     **dict.fromkeys(("spoken_digits","paired_digits"),"CC-BY-SA-4.0"),
 }
-NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/plan_verification","data/plant_trial","data/wildlife_survey","data/quadrat_fusion","data/ledger_reconciliation","data/ledger_restore","data/lexical","data/lexical-hard",
+NOTES=("data/grid-planning","data/keydoor","data/memory-fork","data/training-modes","data/workflow-notes","data/plan_verification","data/plant_trial","data/wildlife_survey","data/quadrat_fusion","data/ledger_reconciliation","data/ledger_restore","data/unit_chains","data/lexical","data/lexical-hard",
        "data/timeseries","data/real","data/speech","data/paired-digits","data/motion-har")
 NOTE_NAMES={"README.md","LICENSE-WORDNET.txt","manifest.json","baseline.json"}
 FIELDS=("id","group","split","mode","task","license","input_json","target_json","source_json",
@@ -156,6 +157,8 @@ See [quadrat fusion](source-notes/quadrat_fusion/README.md) for the paired plant
 See [ledger reconciliation](source-notes/ledger_reconciliation/README.md) for temporal reasoning over shuffled entries and corrections.
 
 See [ledger restoration timing](source-notes/ledger_restore/README.md) for a harder paired test of the cutoff and restoration rules.
+
+See [unit conversion chains](source-notes/unit_chains/README.md) for exact rational arithmetic over synthetic rule tables.
 
 ## Attribution and licences
 
