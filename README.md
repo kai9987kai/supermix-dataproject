@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v28
+
+Two new compact multimodal benchmarks add **12,800 CC0 synthetic examples**: [tone legend](data/tone_legend) combines raw PCM, raster pixels and a written query; [mesh passage](data/mesh_passage) combines indexed triangle geometry with 3D motion and a collision rule. Each has 4,800 train, 800 validation and 800 test rows. Total: **242,602 rows across 34 configurations**.
+
 ## What changed in v27
 
 [Pond drift forecasts](data/pond_drift) adds **6,400 CC0 synthetic examples** combining partial motion tracks, current tables, and a written simulation rule. Predict the next and final positions under both familiar and longer horizons. Total: **229,802 rows across 32 configurations**.
