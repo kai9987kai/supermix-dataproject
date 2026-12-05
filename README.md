@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v24
+
+[Habitat survey reasoning](data/habitat_survey) adds **6,400 CC0 synthetic examples**. Combine a habitat raster, written query and incomplete survey log to distinguish confirmed presence, confirmed absence, and insufficient evidence. Half the test logs are longer than any training log. Total: **210,602 rows across 29 configurations**.
+
 ## What changed in v23
 
 [Pollinator flight simulation](data/pollinator_sim) adds **6,400 CC0 synthetic examples** of a toy ecology simulation in which weather sequences determine flight timing and landing, while the raster determines whether a flower is found. Half of the test set uses longer weather sequences than training. Total: **204,202 rows across 28 configurations** when exported. This is a controlled reasoning benchmark, not a biological predictor.
