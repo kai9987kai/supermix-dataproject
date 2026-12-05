@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v26
+
+[Soundscape clock alignment](data/soundscape_sync) adds **6,400 CC0 synthetic examples** combining a spectrogram-like raster, a clock-sync table, and a written query. Half of test uses an unseen sensor clock rate. Total: **223,402 rows across 31 configurations**.
+
 ## What changed in v25
 
 [Matched rain-garden interventions](data/rain_garden) adds **6,400 CC0 synthetic examples** for comparing a treatment against an untreated replay under the same weather. Evaluate exact outcomes and whether treatment helped, including longer held-out weather sequences. Total: **217,002 rows across 30 configurations**.
