@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v25
+
+[Matched rain-garden interventions](data/rain_garden) adds **6,400 CC0 synthetic examples** for comparing a treatment against an untreated replay under the same weather. Evaluate exact outcomes and whether treatment helped, including longer held-out weather sequences. Total: **217,002 rows across 30 configurations**.
+
 ## What changed in v24
 
 [Habitat survey reasoning](data/habitat_survey) adds **6,400 CC0 synthetic examples**. Combine a habitat raster, written query and incomplete survey log to distinguish confirmed presence, confirmed absence, and insufficient evidence. Half the test logs are longer than any training log. Total: **210,602 rows across 29 configurations**.
