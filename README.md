@@ -16,6 +16,10 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## What changed in v27
+
+[Pond drift forecasts](data/pond_drift) adds **6,400 CC0 synthetic examples** combining partial motion tracks, current tables, and a written simulation rule. Predict the next and final positions under both familiar and longer horizons. Total: **229,802 rows across 32 configurations**.
+
 ## What changed in v26
 
 [Soundscape clock alignment](data/soundscape_sync) adds **6,400 CC0 synthetic examples** combining a spectrogram-like raster, a clock-sync table, and a written query. Half of test uses an unseen sensor clock rate. Total: **223,402 rows across 31 configurations**.
