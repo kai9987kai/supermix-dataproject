@@ -16,6 +16,15 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
+## Finance benchmarks (v29)
+
+**12,800 CC0 examples** of fictional financial reasoning. No personal records or real financial products are used.
+
+- [Cash-flow timing](data/cashflow_timing): find daily cash shortfalls when a receipt arrives early or late, even when the closing balance stays the same.
+- [Installment quotes](data/installment_quotes): compare all-in costs under separate upfront and monthly caps, including fees and cases where neither offer qualifies.
+
+Each has 4,800 train, 800 validation and 800 test rows plus matched controls. Total: **255,402 rows across 36 configurations**.
+
 ## What changed in v28
 
 Two new compact multimodal benchmarks add **12,800 CC0 synthetic examples**: [tone legend](data/tone_legend) combines raw PCM, raster pixels and a written query; [mesh passage](data/mesh_passage) combines indexed triangle geometry with 3D motion and a collision rule. Each has 4,800 train, 800 validation and 800 test rows. Total: **242,602 rows across 34 configurations**.
