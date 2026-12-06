@@ -16,16 +16,18 @@ A small, inspectable multimodal dataset bank for SUPERMIX smoke tests, adapters,
 
 | Contrast | Predict how an answer changes when exactly one input changes | Paired JSONL + linked assets |
 
-## Finance benchmarks (v29–v30)
+## Finance benchmarks (v29–v31)
 
-**19,200 CC0 examples** of fictional financial reasoning. No personal records or real financial products are used.
+**25,600 CC0 examples** of fictional financial reasoning. No personal records or real financial products are used.
 
 - [Cash-flow timing](data/cashflow_timing): find daily cash shortfalls when a receipt arrives early or late, even when the closing balance stays the same.
 - [Installment quotes](data/installment_quotes): compare all-in costs under separate upfront and monthly caps, including fees and cases where neither offer qualifies.
 
 - [Invoice allocation at a cutoff](data/invoice_allocations), new in v30: reconcile split receipts and credits without counting future payments.
 
-Each has 4,800 train, 800 validation and 800 test rows plus matched controls. Total: **261,802 rows across 37 configurations**.
+- [Visual market routes](data/market_routes), new in v31: combine a tile map, price table and coupon rules to find the least expensive stall including travel.
+
+Each has 4,800 train, 800 validation and 800 test rows plus matched controls. Total: **268,202 rows across 38 configurations**.
 
 ## What changed in v28
 
